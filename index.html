@@ -87,7 +87,7 @@ footer p{margin:4px 0}
 <div class="band" style="padding-block:0">
   <nav class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="5" y="3" width="21" height="24" rx="3" fill="none" stroke="#B08D57" stroke-width="2"/><path d="M10 11h11M10 16h8M10 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>세법 스케치북</a>
-    <ul><li><a href="#videos">영상</a></li><li><a href="#ask">질문·상담 접수</a></li></ul>
+    <ul><li><a href="#ask">질문·상담 접수</a></li></ul>
   </nav>
 </div>
 
@@ -135,25 +135,9 @@ footer p{margin:4px 0}
     <p class="sub">세무사에게 묻기엔 작아 보이고, 혼자 찾기엔 헷갈리는 질문들</p>
     <div class="who">
       <div><span class="hand">하나.</span><b>사업자를 막 냈거나 낼 예정</b><p>간이·일반과세, 업종, 사업용 카드·계좌부터 정하고 싶은 분</p></div>
-      <div><span class="hand">둘.</span><b>홈택스로 직접 신고하는 분</b><p>부가세·종합소득세를 혼자 하는데 경비 기준이 늘 애매한 분</p></div>
+      <div><span class="hand">둘.</span><b>홈택스로 직접 신고하는 분</b><p>부가세·종합소득세를 혼자 하는데 경비 기준이 늘 <span style="white-space:nowrap">애매한 분</span></p></div>
       <div><span class="hand">셋.</span><b>직원을 처음 쓰는 분</b><p>3.3%, 4대보험, 원천세 신고 일정이 처음이라 막막한 분</p></div>
     </div>
-  </div>
-</section>
-
-<section class="band" id="videos" style="background:var(--paper);border-block:1px solid var(--line)">
-  <div class="wrap">
-    <h2>최근에 올린 영상</h2>
-    <p class="sub">한 편에 질문 하나, 그림 한 장</p>
-    <ul class="vids">
-      <li><em class="tag">원천세</em><span>원천세 신고, 1월에 놓치기 쉬운 3가지 | 지방소득세·간이지급명세서까지</span></li>
-      <li><em class="tag">인건비</em><span>직원 인건비 3.3%로 신고하면 안 되나요? 가짜 3.3% 알아보는 질문 4가지</span></li>
-      <li><em class="tag">차량</em><span>개인사업자 차, 세무사는 이렇게 삽니다 | 할부·리스·장기렌트 세금 차이 정리</span></li>
-      <li><em class="tag">부가세</em><span>사업자카드 썼는데 부가세 공제 안 됐다면? 홈택스 카드 등록하고 공제·불공제 바꾸는 법</span></li>
-      <li><em class="tag">창업</em><span>사업자 내기 전에 꼭 정하세요, 간이로 시작하면 안 되는 3가지 경우</span></li>
-      <li><em class="tag">경비</em><span>개인사업자 경비처리 제대로 하면 세금이 줄어듭니다 | 비용처리 되는 것·안 되는 것 한 장 정리</span></li>
-    </ul>
-    <div class="more"><a class="btn" href="https://www.youtube.com/@taxsketchbook/videos" target="_blank" rel="noopener">영상 전체 보기</a></div>
   </div>
 </section>
 
@@ -180,23 +164,19 @@ footer p{margin:4px 0}
           <legend>사업 형태 <span class="req">*</span></legend>
           <div class="chips" data-q="biz"></div>
         </fieldset>
-        <fieldset>
-          <legend>궁금한 주제 <span class="hint">(여러 개 가능)</span></legend>
-          <div class="chips" data-q="topic"></div>
-        </fieldset>
         <label class="l" for="job">업종</label>
         <input type="text" id="job" placeholder="예: 온라인 쇼핑몰, 카페, 학원" maxlength="40">
         <label class="l" for="q">질문 내용 <span class="req">*</span></label>
         <textarea id="q" maxlength="1000" placeholder="예: 작년에 산 업무용 차 할부금도 경비로 넣을 수 있나요?"></textarea>
-        <label class="l" for="contact">답을 받을 방법 <span class="hint">(카톡 아이디 또는 이메일, 직접 상담이면 꼭 적어 주세요)</span></label>
-        <input type="text" id="contact" placeholder="예: 카톡 abc123 / abc@naver.com" maxlength="60">
+        <label class="l" for="contact">연락처 <span class="hint">(직접 상담·기장 문의는 꼭 적어 주세요)</span></label>
+        <input type="text" id="contact" placeholder="예: 010-1234-5678" maxlength="20" inputmode="tel" autocomplete="tel">
         <label class="agree"><input type="checkbox" id="ok"><span id="agreeText"></span></label>
         <p class="err" id="err" hidden></p>
         <button class="btn main" type="submit" id="send">접수하기</button>
       </form>
       <div id="done" hidden>
         <b>접수됐습니다. 고맙습니다!</b>
-        <p style="margin:0 0 16px">질문을 확인한 뒤 남겨 주신 방법으로 답을 드리겠습니다. 영상 주제로 고른 질문은 누구인지 알 수 없게 바꿔서 다룹니다.</p>
+        <p style="margin:0 0 16px">질문을 확인한 뒤 남겨 주신 연락처로 답을 드리겠습니다. 영상 주제로 고른 질문은 누구인지 알 수 없게 바꿔서 다룹니다.</p>
         <div class="btns">
           <button class="btn" type="button" id="again">질문 하나 더 남기기</button>
           <a class="btn main" href="https://www.youtube.com/@taxsketchbook?sub_confirmation=1" target="_blank" rel="noopener">유튜브 구독하기</a>
@@ -223,8 +203,6 @@ const GF={
   action:'https://docs.google.com/forms/d/e/1FAIpQLScq7Xseuy5wUp-kGEcq9HTydLPImgR1BrAZdEN2t5gagCn3ZA/formResponse',
   kind:{entry:'entry.1443532419',options:['영상으로 다뤄 주세요','직접 상담받고 싶어요','기장·신고 맡기고 싶어요'],type:'radio'},
   biz:{entry:'entry.1462139038',options:['창업 준비 중','간이과세자','일반과세자','법인','잘 모름'],type:'radio'},
-  /* 주제·업종은 구글 폼에 칸이 없어 질문 내용 맨 앞에 붙여 보냅니다 */
-  topic:{options:['경비처리','부가세','종합소득세','원천세·인건비','4대보험','차량','창업·사업자등록','홈택스 사용법','기타'],type:'checkbox'},
   q:{entry:'entry.1946498497'},
   contact:{entry:'entry.816657284'},
   agree:{entry:'entry.249444300',text:'질문 내용과 연락처는 답변과 영상 주제 선정에만 쓰고, 답변 뒤 1년 보관 후 삭제합니다. 영상에 쓸 때는 누구인지 알 수 없게 바꿉니다. 이에 동의합니다.'}
@@ -245,12 +223,13 @@ f.addEventListener('submit',e=>{
   else if(!biz)m='사업 형태를 골라 주세요.';
   else if(q.length<5)m='질문 내용을 조금 더 적어 주세요.';
   else if(bad.test(q+' '+job))m='주민등록번호·카드번호·계좌번호로 보이는 숫자가 있습니다. 지우고 다시 눌러 주세요.';
-  else if(kind!=='영상으로 다뤄 주세요'&&!contact)m='답을 받을 방법(카톡 아이디나 이메일)을 적어 주세요.';
+  else if(kind!=='영상으로 다뤄 주세요'&&!contact)m='답을 드릴 연락처를 적어 주세요.';
   else if(!document.getElementById('ok').checked)m='개인정보 수집·이용 안내에 동의해 주세요.';
   else if(!GF.action)m='아직 접수창이 연결되지 않았습니다. 카카오톡 채널로 문의해 주세요.';
   err.textContent=m;err.hidden=!m;
   if(m)return;
-  const tp=picked('topic'),head=[tp.length?'[주제] '+tp.join(', '):'',job?'[업종] '+job:''].filter(Boolean).join('\n');
+  /* 업종은 구글 폼에 칸이 없어 질문 내용 맨 앞에 붙여 보냅니다 */
+  const head=job?'[업종] '+job:'';
   const pairs=[[GF.kind.entry,kind],[GF.biz.entry,biz],[GF.q.entry,(head?head+'\n\n':'')+q],[GF.contact.entry,contact],[GF.agree.entry,GF.agree.text]];
   const out=document.createElement('form');out.method='POST';out.action=GF.action;out.target='gf';out.hidden=true;
   pairs.filter(([k,val])=>k&&val).forEach(([k,val])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=val;out.appendChild(i)});
