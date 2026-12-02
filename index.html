@@ -203,8 +203,9 @@ const GF={
   action:'https://docs.google.com/forms/d/e/1FAIpQLScq7Xseuy5wUp-kGEcq9HTydLPImgR1BrAZdEN2t5gagCn3ZA/formResponse',
   kind:{entry:'entry.1443532419',options:['영상으로 다뤄 주세요','직접 상담받고 싶어요','기장·신고 맡기고 싶어요'],type:'radio'},
   biz:{entry:'entry.1462139038',options:['창업 준비 중','간이과세자','일반과세자','법인','잘 모름'],type:'radio'},
+  job:{entry:'entry.816657284'},
   q:{entry:'entry.1946498497'},
-  contact:{entry:'entry.816657284'},
+  contact:{entry:'entry.1122984467'},
   agree:{entry:'entry.249444300',text:'질문 내용과 연락처는 답변과 영상 주제 선정에만 쓰고, 답변 뒤 1년 보관 후 삭제합니다. 영상에 쓸 때는 누구인지 알 수 없게 바꿉니다. 이에 동의합니다.'}
 };
 /* ▲ */
@@ -228,9 +229,7 @@ f.addEventListener('submit',e=>{
   else if(!GF.action)m='아직 접수창이 연결되지 않았습니다. 카카오톡 채널로 문의해 주세요.';
   err.textContent=m;err.hidden=!m;
   if(m)return;
-  /* 업종은 구글 폼에 칸이 없어 질문 내용 맨 앞에 붙여 보냅니다 */
-  const head=job?'[업종] '+job:'';
-  const pairs=[[GF.kind.entry,kind],[GF.biz.entry,biz],[GF.q.entry,(head?head+'\n\n':'')+q],[GF.contact.entry,contact],[GF.agree.entry,GF.agree.text]];
+  const pairs=[[GF.kind.entry,kind],[GF.biz.entry,biz],[GF.job.entry,job],[GF.q.entry,q],[GF.contact.entry,contact],[GF.agree.entry,GF.agree.text]];
   const out=document.createElement('form');out.method='POST';out.action=GF.action;out.target='gf';out.hidden=true;
   pairs.filter(([k,val])=>k&&val).forEach(([k,val])=>{const i=document.createElement('input');i.type='hidden';i.name=k;i.value=val;out.appendChild(i)});
   document.body.appendChild(out);
